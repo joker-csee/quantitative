@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<title>Strategy Report</title>
+<style>
+body{font-family:-apple-system,sans-serif;max-width:1400px;margin:0 auto;padding:20px;background:#1a1a2e;color:#eee}
+h1{text-align:center;color:#e94560;font-size:28px}
+h2{color:#0f3460;background:#16213e;padding:10px 20px;border-radius:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.metric{background:linear-gradient(135deg,#16213e,#0f3460);border-radius:10px;padding:18px;text-align:center;border:1px solid #e9456040}
+.metric .val{font-size:28px;font-weight:bold;color:#e94560}
+.metric .lbl{font-size:11px;color:#8899aa;margin-top:4px}
+.chart{background:#16213e;border-radius:10px;margin:20px 0;padding:15px;border:1px solid #e9456020}
+.chart img{width:100%;border-radius:6px}
+.chart .cap{color:#8899aa;font-size:13px;margin-top:8px;text-align:center}
+.green{color:#2ecc71}.red{color:#e74c3c}.yellow{color:#f39c12}
+</style></head><body>
+<h1>Adaptive Multi-Regime — Strategy Report</h1>
+<p style="text-align:center;color:#8899aa">2022-2024 Backtest | 16 Equity + 3 Bond ETFs | HS300 MA60 Trend Filter</p>
+
+<div class="metrics">
+<div class="metric"><div class="val green">+27.3%</div><div class="lbl">Total Return</div></div>
+<div class="metric"><div class="val">9.6%</div><div class="lbl">Annual Return</div></div>
+<div class="metric"><div class="val">0.62</div><div class="lbl">Sortino Ratio</div></div>
+<div class="metric"><div class="val">1.35</div><div class="lbl">Profit Factor</div></div>
+<div class="metric"><div class="val red">-18.5%</div><div class="lbl">Max Drawdown</div></div>
+<div class="metric"><div class="val">43%</div><div class="lbl">Win Rate</div></div>
+<div class="metric"><div class="val">331</div><div class="lbl">Total Trades</div></div>
+<div class="metric"><div class="val green">+46.7%</div><div class="lbl">Alpha vs HS300</div></div>
+</div>
+
+<div class="chart"><img src="kline_strategy.png"><div class="cap">
+Fig 1: HS300 Weekly K-Line with Strategy Overlay — Green=Uptrend (Equity) Orange=Oversold (Bounce) Red=Defensive (Bonds)
+</div></div>
+
+<div class="chart"><img src="dashboard.png"><div class="cap">
+Fig 2: Comprehensive Dashboard — Equity Curve, Drawdown, Yearly Returns, Monthly Heatmap, Trade P&L, Regime Distribution, Strategy Logic
+</div></div>
+
+<div class="chart"><img src="regime_timeline.png"><div class="cap">
+Fig 3: Market Regime Timeline — Shows how the strategy switched between equity momentum (green), oversold bounce (orange), and bond/cash (red) across the 3-year backtest
+</div></div>
+
+<h2>Strategy Logic</h2>
+<pre style="background:#0f3460;padding:20px;border-radius:10px;color:#a8d8ea;line-height:1.8">
+IF HS300 > MA60 →  UPTREND:  Buy Top-3 ETFs by 10/40/80-day risk-adjusted momentum
+IF HS300 < MA60-3% → OVERSOLD: Buy discounted high-beta ETFs (RSI < 35), half-size
+ELSE →              DEFENSIVE: Rotate to bond ETFs or cash
+
+ALL positions: -20% fixed stop / -25% trailing stop / 80-day time stop
+</pre>
+
+<p style="text-align:center;color:#666;font-size:11px;margin-top:30px">
+⚠ Risk Warning: Past performance does not guarantee future results. This is a research backtest.
+</p>
+</body></html>
